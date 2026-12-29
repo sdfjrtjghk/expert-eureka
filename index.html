@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ MY LITTLE APP ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 15px;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    background-color: #fff5f8;
+    background-image:
+        linear-gradient(45deg, #fce4ec 25%, transparent 25%),
+        linear-gradient(-45deg, #fce4ec 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #fce4ec 75%),
+        linear-gradient(-45deg, transparent 75%, #fce4ec 75%);
+    background-size: 35px 35px;
+    background-position: 0 0, 0 17.5px, 17.5px -17.5px, -17.5px 0;
+    color: #a65d78;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    margin: 10px 0 5px;
+    color: #d77e9c;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #fff;
+}
+
+.subtitle {
+    margin: 0 0 25px;
+    color: #c78ba0;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+.lace {
+    height: 13px;
+    margin: 20px 0;
+    background:
+        radial-gradient(circle at 7px 0, transparent 7px, #e9a9bd 7.5px, #e9a9bd 8.5px, transparent 9px);
+    background-size: 14px 14px;
+    opacity: 0.8;
+}
+
+.decorations {
+    color: #e9a0b7;
+    font-size: 19px;
+    letter-spacing: 12px;
+    margin: 12px 0;
+}
+
+/* 切り替えボタン */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.menu-button {
+    flex: 1;
+    max-width: 200px;
+    padding: 12px 10px;
+    border: 1.5px solid #efc1d0;
+    border-radius: 15px;
+    background: #fffafd;
+    color: #c78ba0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 3px 0 #efd1dc;
+}
+
+.menu-button.active {
+    background: linear-gradient(135deg, #eaa7bd, #d77e9c);
+    color: white;
+    border-color: #d77e9c;
+    box-shadow: 0 4px 0 #c87593;
+}
+
+.menu-button:active {
+    transform: translateY(2px);
+}
+
+/* 画面切り替え */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ToDo入力 */
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+input[type="text"],
+input[type="date"] {
+    height: 43px;
+    border: 1.5px solid #efc1d0;
+    border-radius: 12px;
+    background: #fffafd;
+    color: #a65d78;
+    padding: 0 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    min-width: 0;
+}
+
+input[type="text"] {
+    flex: 1;
+}
+
+input[type="date"] {
+    width: 135px;
+}
+
+input:focus {
+    border-color: #d77e9c;
+    box-shadow: 0 0 0 3px #f9e1e9;
+}
+
+input::placeholder {
+    color: #d6a2b4;
+}
+
+#addButton {
+    height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eaa7bd, #d77e9c);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c87593;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+#addButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #c87593;
+}
+
+#addButton:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #c87593;
+}
+
+/* ToDo一覧 */
+#todoList {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border: 1px solid #f2d2dd;
+    border-radius: 12px;
+    background: rgba(255, 250, 252, 0.9);
+    box-shadow: 0 3px 8px rgba(200, 130, 155, 0.08);
+}
+
+.todo-item input[type="checkbox"] {
+    accent-color: #d77e9c;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.todo-date {
+    color: #c58ba0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.completed .todo-text {
+    text-decoration: line-through;
+    color: #c9aab6;
+}
+
+.completed {
+    opacity: 0.7;
+}
+
+.delete-button {
+    border: none;
+    background: #f9e4eb;
+    color: #cc829c;
+    border-radius: 8px;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.delete-button:hover {
+    background: #f4d1de;
+}
+
+/* ○×ゲーム */
+.game-description {
+    color: #c78ba0;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.game-status {
+    background: #fffafd;
+    border: 1.5px solid #f2d2dd;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 20px 0;
+    color: #c87593;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(200, 130, 155, 0.08);
+}
+
+.turn-mark {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 330px;
+    margin: 20px auto;
+}
+
+.game-cell {
+    aspect-ratio: 1;
+    border: 1.5px solid #efc1d0;
+    border-radius: 17px;
+    background: #fffafd;
+    color: #d77e9c;
+    font-family: inherit;
+    font-size: 48px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #efd1dc;
+    transition: 0.15s;
+}
+
+.game-cell:hover:not(:disabled) {
+    background: #fceaf0;
+    transform: translateY(-2px);
+}
+
+.game-cell:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #efd1dc;
+}
+
+.game-cell:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.game-cell.mark-o {
+    color: #d77e9c;
+}
+
+.game-cell.mark-x {
+    color: #83b8b8;
+}
+
+.game-cell.winner {
+    background: #f9dce7;
+    border-color: #d77e9c;
+}
+
+.reset-button {
+    border: none;
+    border-radius: 13px;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #eaa7bd, #d77e9c);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c87593;
+    margin: 15px 0;
+}
+
+.reset-button:hover {
+    transform: translateY(-2px);
+}
+
+.game-rules {
+    color: #c78ba0;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+/* スマホ対応 */
+@media (max-width: 450px) {
+    .input-area {
+        gap: 5px;
+    }
+
+    input[type="date"] {
+        width: 115px;
+        font-size: 11px;
+        padding: 0 5px;
+    }
+
+    #addButton {
+        padding: 0 11px;
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .game-cell {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="decorations">♡ 🎀 ♡</div>
+
+    <h1>♡ MY LITTLE APP ♡</h1>
+    <p class="subtitle">MY LITTLE WORLD</p>
+
+    <div class="lace"></div>
+
+    <!-- メニュー -->
+    <div class="menu">
+        <button class="menu-button active" id="todoTab">
+            ♡ ToDoリスト
+        </button>
+
+        <button class="menu-button" id="gameTab">
+            ♡ ○×ゲーム
+        </button>
+    </div>
+
+    <!-- ToDo画面 -->
+    <section class="page active" id="todoPage">
+
+        <h2>♡ ToDoリスト ♡</h2>
+
+        <div class="decorations">♡ ♡ ♡</div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="やることを入力..."
+            >
+
+            <input
+                type="date"
+                id="todoDate"
+            >
+
+            <button id="addButton">追加 ♡</button>
+        </div>
+
+        <ul id="todoList"></ul>
+
+    </section>
+
+    <!-- ○×ゲーム画面 -->
+    <section class="page" id="gamePage">
+
+        <h2>♡ ○×ゲーム ♡</h2>
+
+        <div class="decorations">♡ 🎀 ♡</div>
+
+        <p class="game-description">
+            交互にマスを選んで、先に3つそろえよう！
+        </p>
+
+        <div class="game-status" id="gameStatus">
+            ○ の番です！
+            <div class="turn-mark">○</div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+
+            <button class="game-cell" data-index="0"></button>
+            <button class="game-cell" data-index="1"></button>
+            <button class="game-cell" data-index="2"></button>
+
+            <button class="game-cell" data-index="3"></button>
+            <button class="game-cell" data-index="4"></button>
+            <button class="game-cell" data-index="5"></button>
+
+            <button class="game-cell" data-index="6"></button>
+            <button class="game-cell" data-index="7"></button>
+            <button class="game-cell" data-index="8"></button>
+
+        </div>
+
+        <button class="reset-button" id="resetGame">
+            ↻ もう一度遊ぶ ♡
+        </button>
+
+        <p class="game-rules">
+            ○と×を交互に置いて、縦・横・斜めのどれかに
+            3つそろえたら勝ち！
+        </p>
+
+    </section>
+
+    <div class="decorations">♡ 🎀 ♡</div>
+
+    <div class="lace"></div>
+
+</div>
+
+<script>
+
+/* =========================
+   画面切り替え
+========================= */
+
+const todoTab = document.getElementById("todoTab");
+const gameTab = document.getElementById("gameTab");
+
+const todoPage = document.getElementById("todoPage");
+const gamePage = document.getElementById("gamePage");
+
+todoTab.addEventListener("click", () => {
+    todoPage.classList.add("active");
+    gamePage.classList.remove("active");
+
+    todoTab.classList.add("active");
+    gameTab.classList.remove("active");
+});
+
+gameTab.addEventListener("click", () => {
+    gamePage.classList.add("active");
+    todoPage.classList.remove("active");
+
+    gameTab.classList.add("active");
+    todoTab.classList.remove("active");
+});
+
+
+/* =========================
+   ToDoリスト
+========================= */
+
+const todoInput = document.getElementById("todoInput");
+const todoDate = document.getElementById("todoDate");
+const addButton = document.getElementById("addButton");
+const todoList = document.getElementById("todoList");
+
+let todos = JSON.parse(localStorage.getItem("myTodos")) || [];
+
+// 保存
+function saveTodos() {
+    localStorage.setItem("myTodos", JSON.stringify(todos));
+}
+
+// 日付の表示
+function formatDate(date) {
+    if (!date) return "";
+
+    const parts = date.split("-");
+    return `${parts[1]}/${parts[2]}`;
+}
+
+// ToDo一覧の表示
+function displayTodos() {
+    todoList.innerHTML = "";
+
+    todos.forEach((todo, index) => {
+
+        const li = document.createElement("li");
+        li.className = "todo-item";
+
+        if (todo.completed) {
+            li.classList.add("completed");
+        }
+
+        // チェックボックス
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+
+        checkbox.addEventListener("change", () => {
+            todos[index].completed = checkbox.checked;
+            saveTodos();
+            displayTodos();
+        });
+
+        // やること
+        const text = document.createElement("span");
+        text.className = "todo-text";
+        text.textContent = todo.text;
+
+        // 期限
+        const date = document.createElement("span");
+        date.className = "todo-date";
+        date.textContent = formatDate(todo.date);
+
+        // 削除ボタン
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "削除";
+
+        deleteButton.addEventListener("click", () => {
+            todos.splice(index, 1);
+            saveTodos();
+            displayTodos();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(text);
+        li.appendChild(date);
+        li.appendChild(deleteButton);
+
+        todoList.appendChild(li);
+    });
+}
+
+// ToDoを追加
+function addTodo() {
+    const text = todoInput.value.trim();
+    const date = todoDate.value;
+
+    if (text === "") {
+        alert("やることを入力してね ♡");
+        return;
+    }
+
+    todos.push({
+        text: text,
+        date: date,
+        completed: false
+    });
+
+    saveTodos();
+    displayTodos();
+
+    todoInput.value = "";
+    todoDate.value = "";
+    todoInput.focus();
+}
+
+// 追加ボタン
+addButton.addEventListener("click", addTodo);
+
+// Enterキーでも追加
+todoInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        addTodo();
+    }
+});
+
+// 最初の表示
+displayTodos();
+
+
+/* =========================
+   ○×ゲーム
+========================= */
+
+const gameCells = document.querySelectorAll(".game-cell");
+const gameStatus = document.getElementById("gameStatus");
+const resetGame = document.getElementById("resetGame");
+
+// ゲームの状態
+let board = ["", "", "", "", "", "", "", "", ""];
+let currentPlayer = "○";
+let gameOver = false;
+
+// 勝ちパターン
+const winPatterns = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+
+    [0, 4, 8],
+    [2, 4, 6]
+];
+
+// マスをクリック
+gameCells.forEach((cell) => {
+
+    cell.addEventListener("click", () => {
+
+        const index = Number(cell.dataset.index);
+
+        // すでに埋まっている場合や終了後は何もしない
+        if (board[index] !== "" || gameOver) {
+            return;
+        }
+
+        // 現在のプレイヤーを置く
+        board[index] = currentPlayer;
+
+        cell.textContent = currentPlayer;
+
+        if (currentPlayer === "○") {
+            cell.classList.add("mark-o");
+        } else {
+            cell.classList.add("mark-x");
+        }
+
+        // 勝敗判定
+        if (checkWinner()) {
+            gameStatus.innerHTML =
+                `<div>🎉 ${currentPlayer} の勝ち！！ 🎉</div>
+                 <div class="turn-mark">${currentPlayer}</div>`;
+
+            gameOver = true;
+            disableCells();
+            return;
+        }
+
+        // 引き分け判定
+        if (board.every(value => value !== "")) {
+            gameStatus.innerHTML =
+                "引き分け！ ♡<div>もう一度挑戦してね！</div>";
+
+            gameOver = true;
+            return;
+        }
+
+        // プレイヤー交代
+        currentPlayer = currentPlayer === "○" ? "×" : "○";
+
+        gameStatus.innerHTML =
+            `${currentPlayer} の番です！<div class="turn-mark">${currentPlayer}</div>`;
+
+    });
+
+});
+
+// 勝ちパターンを確認
+function checkWinner() {
+
+    for (const pattern of winPatterns) {
+
+        const [a, b, c] = pattern;
+
+        if (
+            board[a] !== "" &&
+            board[a] === board[b] &&
+            board[b] === board[c]
+        ) {
+
+            // 勝った3マスを光らせる
+            pattern.forEach(index => {
+                gameCells[index].classList.add("winner");
+            });
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// ゲーム終了後に操作できないようにする
+function disableCells() {
+    gameCells.forEach(cell => {
+        cell.disabled = true;
+    });
+}
+
+// ゲームをリセット
+function restartGame() {
+
+    board = ["", "", "", "", "", "", "", "", ""];
+    currentPlayer = "○";
+    gameOver = false;
+
+    gameCells.forEach(cell => {
+        cell.textContent = "";
+        cell.disabled = false;
+        cell.classList.remove("mark-o", "mark-x", "winner");
+    });
+
+    gameStatus.innerHTML =
+        `○ の番です！<div class="turn-mark">○</div>`;
+}
+
+// リセットボタン
+resetGame.addEventListener("click", restartGame);
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
